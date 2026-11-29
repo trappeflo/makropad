@@ -53,6 +53,12 @@ python -m platformio run -t upload
   einmal **RESET**.
 - Die Debug-Ausgabe (`T1 pressed` usw.) hängt am Build-Flag `MAKROPAD_DEBUG`. Mit dem Protokoll-Handler (#29)
   muss sie entfallen, weil das Pad nach Protokoll v1 nie von sich aus sendet.
+- **Flashen ohne BOOT und RESET (nur Entwicklung):** Mit dem Build-Flag `MAKROPAD_DEV_BOOTLOADER=1` kennt das Pad
+  den Befehl `dev.bootloader` (nicht Teil von Protokoll v1). Es antwortet `ok` und startet in den Download-Modus,
+  dabei bekommt es einen neuen COM-Port. Danach hochladen, das Pad startet selbst neu:
+  `{"v":1,"id":1,"cmd":"dev.bootloader"}` an den Port senden, den neuen Port suchen und
+  `python -m platformio run -t upload --upload-port <Port>` ausführen. Das Flag muss in jedem Build stehen, den du
+  so weiter flashen willst, sonst braucht der nächste Upload wieder BOOT und RESET. Für die Abgabe weglassen.
 - **Testmodus für die Hardware:** Mit dem Build-Flag `MAKROPAD_TEST_TEXT=1` tippt jede Eingabe ein eigenes Wort
   (`taste1` bis `taste4`, `rechts`, `links`, `klick`), die Profile werden dabei nicht abgespielt. So lassen sich
   Tasten und Drehregler in Notepad prüfen:
