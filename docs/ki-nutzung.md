@@ -45,3 +45,5 @@ was geändert oder verworfen wurde. Keine Prompts.
 | 2026-11-22 | #31 Rauchtest für den Parallelbetrieb | Firmware | Python-Skript smoke_test.py (Protokoll-Befehle, Fehlerfälle, Anfragen während Tastendrücken), nicht ausgeführt | |
 | 2026-11-22 | #46 Code-Dokumentation | Web, Docs | TSDoc-Kommentare an exportierten Funktionen, Typen und Komponenten (nur Kommentare, kein Code geändert), Stand in den READMEs, Übersicht der Code-Dokumentation | |
 | 2026-11-22 | #45 Integrationstest | Docs | Vorlage für den manuellen Durchlauf Web, Pad, Backend (Schritte und Erwartungen aus den Anforderungen, Ergebnisspalten leer) | |
+| 2026-11-29 | #43 Pinbelegung und Funktionstest am Board | Firmware | Anpassung der Tastenpins an den Aufbau (GPIO 3, 1, 2, 10 in der Reihenfolge des Editor-Rasters), Tausch von Drehregler A und B nach dem Test, Testmodus per Build-Flag (jede Eingabe tippt ein eigenes Wort), Ausführen von Build, Flash, Rauchtest und Mitlesen der Debug-Ausgabe am Board | |
+| 2026-11-29 | #43 Ergebnis des Spikes | Docs | Nachtrag in hardware-spike.md (Tasten und Drehregler am Board geprüft, Pinbelegung, Beobachtungen) | |
