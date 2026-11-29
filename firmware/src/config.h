@@ -25,5 +25,8 @@ constexpr uint8_t ENCODER_PIN_A = 12;  // swapped with B after the hardware test
 constexpr uint8_t ENCODER_PIN_B = 11;
 constexpr uint8_t ENCODER_PIN_BUTTON = 13;
 
+// Onboard RGB LED (GPIO 48, see docs/hardware-spike.md). It is only kept off for now, the profile colour (R8) is a Could.
+constexpr uint8_t STATUS_LED_PIN = 48;
+
 // Quadrature steps per detent: 4 for most encoders, 2 for some cheap ones.
 constexpr int8_t ENCODER_STEPS_PER_DETENT = 4;

@@ -47,6 +47,7 @@ void typeWord(const char* text) {
 
 void setup() {
   Serial.begin(115200);  // USB serial for the protocol (baud rate is irrelevant for USB)
+  neopixelWrite(STATUS_LED_PIN, 0, 0, 0);  // keep the onboard RGB LED off (its state is random after power-up)
   for (uint8_t i = 0; i < NUM_KEYS; i++) {
     pinMode(KEY_PINS[i], INPUT_PULLUP);  // key connects pin to GND, so LOW = pressed
   }

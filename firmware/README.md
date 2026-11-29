@@ -19,7 +19,7 @@ USB-Tastatur senden. Später kommen Drehregler, Profile, Protokoll-Handler und F
 
 | Datei | Inhalt |
 |---|---|
-| `src/config.h` | Pins der Tasten (GPIO 3, 1, 2, 10), Entprellzeit, Pins und Rastung des Drehreglers |
+| `src/config.h` | Pins der Tasten (GPIO 3, 1, 2, 10), Entprellzeit, Pins und Rastung des Drehreglers, Pin der RGB-LED (GPIO 48, wird ausgeschaltet) |
 | `src/encoder.h` | Drehrichtung eines Quadratur-Drehreglers per Zustandstabelle, ohne Arduino-Abhängigkeit |
 | `src/debouncer.h` | Entprellen eines Eingangs, ohne Arduino-Abhängigkeit |
 | `src/actions.h/.cpp` | Schritte als rohe HID-Codes, Abspielen über die USB-Tastatur, Beispielbelegung "Programmierung" |
