@@ -10,7 +10,7 @@ USB-Tastatur senden. Später kommen Drehregler, Profile, Protokoll-Handler und F
 | #21 | Gerüst mit PlatformIO | Build und Upload funktionieren |
 | #23 | Tasten einlesen und entprellen | 4 Tasten, interner Pull-up, Entprellen in `src/debouncer.h` |
 | #24 | USB-HID: Kombination und Text | Schritte (`mod`, `key`, `delay`) nach Protokoll v1, fest eingebaute Beispielbelegung |
-| #26 | Drehregler auslesen | Drehrichtung in `src/encoder.h`, Ausgabe `ENC +1/-1` auf der seriellen Debug-Schnittstelle. Auf Hardware noch nicht getestet |
+| #26 | Drehregler auslesen | Drehrichtung in `src/encoder.h`, Ausgabe `ENC +1/-1` auf der seriellen Debug-Schnittstelle. Auf Hardware getestet (#43), A und B mussten getauscht werden |
 | #27 | Profilwechsel | Druck auf den Drehregler, zwei fest eingebaute Profile (PR offen) |
 | #29 | Protokoll-Handler | `device.info`, `profile.get/set/activate` über die serielle Schnittstelle (`src/protocol.cpp`), Profile im RAM (PR offen, nicht am Board getestet). Nie beschriebene Slots spielen die eingebauten Beispielprofile |
 | #30 | Flash | Profiltexte im NVS (`src/profile_store.cpp`), beim Start geladen und neu geprüft (PR offen, nicht am Board getestet). Das aktive Profil wird nicht gespeichert (Protokoll v1) |
@@ -19,7 +19,7 @@ USB-Tastatur senden. Später kommen Drehregler, Profile, Protokoll-Handler und F
 
 | Datei | Inhalt |
 |---|---|
-| `src/config.h` | Pins der Tasten (GPIO 1, 2, 4, 5), Entprellzeit, Pins und Rastung des Drehreglers |
+| `src/config.h` | Pins der Tasten (GPIO 3, 1, 2, 10), Entprellzeit, Pins und Rastung des Drehreglers |
 | `src/encoder.h` | Drehrichtung eines Quadratur-Drehreglers per Zustandstabelle, ohne Arduino-Abhängigkeit |
 | `src/debouncer.h` | Entprellen eines Eingangs, ohne Arduino-Abhängigkeit |
 | `src/actions.h/.cpp` | Schritte als rohe HID-Codes, Abspielen über die USB-Tastatur, Beispielbelegung "Programmierung" |
@@ -35,8 +35,11 @@ Jede Taste liegt zwischen GPIO und GND, der interne Pull-up genügt (LOW = gedr�
 
 | Taste | GPIO |
 |---|---|
-| T1 bis T4 | 1, 2, 4, 5 |
-| Drehregler A / B | 11 / 12 (Taster auf 13 schaltet das Profil um) |
+| T1 (oben links) | 3 (Strapping-Pin, T1 beim Reset nicht drücken) |
+| T2 (oben rechts) | 1 |
+| T3 (unten links) | 2 |
+| T4 (unten rechts) | 10 |
+| Drehregler A / B | 12 / 11 (Taster auf 13 schaltet das Profil um). A und B sind nach dem Hardwaretest vertauscht, damit Rechtsdrehen +1 ergibt |
 
 ## Bauen und flashen
 
@@ -50,6 +53,10 @@ python -m platformio run -t upload
   einmal **RESET**.
 - Die Debug-Ausgabe (`T1 pressed` usw.) hängt am Build-Flag `MAKROPAD_DEBUG`. Mit dem Protokoll-Handler (#29)
   muss sie entfallen, weil das Pad nach Protokoll v1 nie von sich aus sendet.
+- **Testmodus für die Hardware:** Mit dem Build-Flag `MAKROPAD_TEST_TEXT=1` tippt jede Eingabe ein eigenes Wort
+  (`taste1` bis `taste4`, `rechts`, `links`, `klick`), die Profile werden dabei nicht abgespielt. So lassen sich
+  Tasten und Drehregler in Notepad prüfen:
+  `PLATFORMIO_BUILD_FLAGS=-DMAKROPAD_TEST_TEXT=1 python -m platformio run -t upload`. Danach ohne das Flag neu flashen.
 - Achtung beim Testen: Eine Taste tippt echt in das Fenster mit Fokus. Vorher Notepad öffnen.
 
 ## Rauchtest am Board
