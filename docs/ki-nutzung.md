@@ -46,3 +46,4 @@ was geändert oder verworfen wurde. Keine Prompts.
 | 2026-11-22 | #46 Code-Dokumentation | Web, Docs | TSDoc-Kommentare an exportierten Funktionen, Typen und Komponenten (nur Kommentare, kein Code geändert), Stand in den READMEs, Übersicht der Code-Dokumentation | |
 | 2026-11-22 | #45 Integrationstest | Docs | Vorlage für den manuellen Durchlauf Web, Pad, Backend (Schritte und Erwartungen aus den Anforderungen, Ergebnisspalten leer) | |
 | 2026-11-22 | #38 Architektur C4 | Docs | Entwurf beider Diagramme (Mermaid) aus Code und ADRs als Arbeitsgrundlage, von mir zu prüfen und selbst zu übernehmen oder neu zu zeichnen | |
+| 2026-11-22 | #1 Neues Profil im Editor | Web | Knopf "Neues Profil" mit Rückfrage bei ungespeicherten Änderungen (Editor, nutzt den vorhandenen load-Fall) und Tests | |
