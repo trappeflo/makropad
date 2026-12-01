@@ -1,12 +1,17 @@
 /*
  * Zweck: Protokoll v1 auf der Firmware-Seite (Issue #29).
  * Inhalt: Prüfung der Anfrage (Version, id, cmd) und die vier Befehle. Die Prüfung eines Profils liegt in
- *         profile_parser.cpp. Die Antwort wird immer als eine Zeile geschrieben.
+ *         profile_parser.cpp. Die Antwort wird immer als eine Zeile geschrieben. Nur mit dem Build-Flag
+ *         MAKROPAD_DEV_BOOTLOADER kommt der Entwicklungsbefehl dev.bootloader hinzu (kein Teil von Protokoll v1).
  */
 #include "protocol.h"
 
 #include <Arduino.h>
 #include <ArduinoJson.h>
+#if MAKROPAD_DEV_BOOTLOADER
+#include <esp_system.h>
+#include <soc/rtc_cntl_reg.h>
+#endif
 
 #include "actions.h"
 #include "config.h"
@@ -129,6 +134,16 @@ void handleRequest(const char* line, Print& out) {
     ok = handleSet(request, error);
   } else if (strcmp(cmd, "profile.activate") == 0) {
     ok = handleActivate(request, response, error);
+#if MAKROPAD_DEV_BOOTLOADER
+  } else if (strcmp(cmd, "dev.bootloader") == 0) {
+    // Development only, not part of protocol v1: answer, then restart into the download mode (no BOOT/RESET needed).
+    writeResponse(out, response);
+    out.flush();
+    delay(100);
+    REG_WRITE(RTC_CNTL_OPTION1_REG, RTC_CNTL_FORCE_DOWNLOAD_BOOT);
+    esp_restart();
+    return;
+#endif
   } else {
     ok = fail(error, "UNKNOWN_CMD", cmd);
   }
