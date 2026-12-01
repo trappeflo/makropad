@@ -41,6 +41,25 @@ Jede Taste liegt zwischen GPIO und GND, der interne Pull-up genügt (LOW = gedr�
 | T4 (unten rechts) | 10 |
 | Drehregler A / B | 12 / 11 (Taster auf 13 schaltet das Profil um). A und B sind nach dem Hardwaretest vertauscht, damit Rechtsdrehen +1 ergibt |
 
+Schaltplan (alle Kontakte schalten gegen GND, keine externen Widerstände, Stand 2026-11-29):
+
+```
+ ESP32-S3 Mini                       Kontakte (jeweils zwischen GPIO und GND)
+ +-------------+
+ | GPIO 3  ----+----- T1 (oben links)  ---+
+ | GPIO 1  ----+----- T2 (oben rechts) ---+
+ | GPIO 2  ----+----- T3 (unten links) ---+
+ | GPIO 10 ----+----- T4 (unten rechts) --+
+ | GPIO 12 ----+----- Drehregler A -------+
+ | GPIO 11 ----+----- Drehregler B -------+--- gemeinsame GND-Schiene
+ | GPIO 13 ----+----- Drehreglertaster ---+
+ |         GND +--------------------------+
+ | GPIO 48     |  Onboard-RGB-LED (wird beim Start ausgeschaltet)
+ +-------------+
+```
+
+Beim Drehregler liegt der Mittelpin der 3er-Seite an GND, A und B sind die beiden äußeren Pins.
+
 ## Bauen und flashen
 
 ```
