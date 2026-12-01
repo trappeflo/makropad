@@ -46,6 +46,7 @@ was geändert oder verworfen wurde. Keine Prompts.
 | 2026-11-22 | #46 Code-Dokumentation | Web, Docs | TSDoc-Kommentare an exportierten Funktionen, Typen und Komponenten (nur Kommentare, kein Code geändert), Stand in den READMEs, Übersicht der Code-Dokumentation | |
 | 2026-11-22 | #45 Integrationstest | Docs | Vorlage für den manuellen Durchlauf Web, Pad, Backend (Schritte und Erwartungen aus den Anforderungen, Ergebnisspalten leer) | |
 | 2026-11-22 | #42 Teststrategie | Docs | Entwurf aus dem Bestand (Ebenen, Werkzeuge, Abgrenzung, Lücken), von mir zu prüfen und zu übernehmen | |
+| 2026-11-22 | #38 Architektur C4 | Docs | Entwurf beider Diagramme (Mermaid) aus Code und ADRs als Arbeitsgrundlage, von mir zu prüfen und selbst zu übernehmen oder neu zu zeichnen | |
 | 2026-11-22 | #50 Reflexion | Docs | Interviewfragen zu Zielerreichung, Hardware, Lessons Learned und KI-Einsatz, Entwurf nur aus meinen Antworten, Lücken als offen markiert | |
 | 2026-11-29 | #43 Pinbelegung und Funktionstest am Board | Firmware | Anpassung der Tastenpins an den Aufbau (GPIO 3, 1, 2, 10 in der Reihenfolge des Editor-Rasters), Tausch von Drehregler A und B nach dem Test, Testmodus per Build-Flag (jede Eingabe tippt ein eigenes Wort), Ausführen von Build, Flash, Rauchtest und Mitlesen der Debug-Ausgabe am Board | |
 | 2026-11-29 | #43 Ergebnis des Spikes | Docs | Nachtrag in hardware-spike.md (Tasten und Drehregler am Board geprüft, Pinbelegung, Beobachtungen) | |
