@@ -37,3 +37,7 @@ build/
 # Lokale Notizen, nicht fürs Repo
 *.local.md
 scratch/
+
+# Python (Hilfsskripte in firmware/tools)
+__pycache__/
+*.pyc

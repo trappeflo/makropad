@@ -52,3 +52,4 @@ was geändert oder verworfen wurde. Keine Prompts.
 | 2026-11-29 | #43 Ergebnis des Spikes | Docs | Nachtrag in hardware-spike.md (Tasten und Drehregler am Board geprüft, Pinbelegung, Beobachtungen) | |
 | 2026-11-29 | #43 Entwicklungsbefehl dev.bootloader und LED | Firmware | Befehl `dev.bootloader` hinter dem Build-Flag `MAKROPAD_DEV_BOOTLOADER` (Pad startet in den Download-Modus, Upload im Gehäuse ohne BOOT und RESET), Ausschalten der RGB-LED an GPIO 48 beim Start, Test der LED in Rot, Grün und Blau am Board (nicht committet) | |
 | 2026-11-22 | #1 Neues Profil im Editor | Web | Knopf "Neues Profil" mit Rückfrage bei ungespeicherten Änderungen (Editor, nutzt den vorhandenen load-Fall) und Tests | |
+| 2026-12-01 | #110 Schaltplan und gitignore | Firmware | ASCII-Schaltplan aus config.h und Funktionstest abgeleitet, __pycache__ in die .gitignore | |
