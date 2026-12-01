@@ -12,7 +12,7 @@ Wegwerfcode und nicht die spätere Firmware (#21).
 | Onboard-LED? | **RGB-LED an GPIO 48**, per `neopixelWrite()` ansteuerbar (rot, grün, blau gesehen) |
 | Tastatur und serielle Schnittstelle gleichzeitig? | **Ja** im USB-OTG-Modus (TinyUSB): Windows zeigt ein Verbundgerät mit Tastatur (HID) und serieller Schnittstelle |
 | Text als Tastatur senden? | Ja, aber **nur mit rohen Tastencodes für das deutsche Layout**. `keyboard.print()` sendet US-Codes |
-| Tasten und Drehregler einlesbar? | **Noch nicht geprüft**, es war nichts angeschlossen |
+| Tasten und Drehregler einlesbar? | **Ja**, am Prototyp geprüft (Stand 2026-11-29, siehe [Tasten und Drehregler](#tasten-und-drehregler-stand-2026-11-29)) |
 
 ## Ablauf und Beobachtungen
 
@@ -32,6 +32,34 @@ Wegwerfcode und nicht die spätere Firmware (#21).
 5. **Flashen im Verbundmodus:** PlatformIO kann das Board dort nicht automatisch in den Download-Modus
    schalten ("No serial data received"). Nötig ist **BOOT gedrückt halten und RESET drücken**. Nach dem
    Flashen blieb das Board im Download-Modus, ein zusätzliches **RESET** startete die neue Firmware.
+
+## Tasten und Drehregler (Stand 2026-11-29)
+
+Der Prototyp hat vier Tasten und einen Drehregler mit Taster, jeweils zwischen GPIO und GND (interner Pull-up).
+
+| Eingabe | GPIO | Lage |
+|---|---|---|
+| T1 | 3 | oben links |
+| T2 | 1 | oben rechts |
+| T3 | 2 | unten links |
+| T4 | 10 | unten rechts |
+| Drehregler A / B | 12 / 11 | |
+| Drehreglertaster | 13 | |
+
+Beobachtungen:
+
+- **Erreichbarkeit:** Am Aufbau sind GPIO 5, 6, 14, 15, 39 und 40 schlecht erreichbar. Die Tasten liegen deshalb
+  auf 3, 1, 2 und 10.
+- **Reihenfolge:** Die Tasten sind nach dem Editor-Raster (`padLayouts.ts`) nummeriert, damit Pad und Editor
+  übereinstimmen.
+- **GPIO 3:** Das ist ein Strapping-Pin. Das Board startet mit einer Taste an GPIO 3 stabil, eine beim Reset
+  gedrückte T1 könnte den Start aber beeinflussen. T1 beim Reset nicht drücken.
+- **Drehregler:** Mit A auf 11 und B auf 12 waren links und rechts vertauscht. Die Pins sind in `config.h`
+  getauscht, die Verdrahtung blieb. Die Rastung bleibt bei 4 Schritten pro Raste.
+- **Prüfung:** Mit einem Testbuild (Build-Flag `MAKROPAD_TEST_TEXT`) tippt jede Eingabe ein eigenes Wort, so
+  ließen sich alle Eingaben in Notepad prüfen. Der Rauchtest (`firmware/tools/smoke_test.py`) lief am Board ohne
+  Fehler, auch nach dem Abziehen und erneuten Anstecken des Pads: `profile.get` lieferte das zuvor geschriebene
+  Profil (#30).
 
 ## Folgen für das Konzept
 
@@ -53,8 +81,6 @@ für die Web-App (Protokoll v1) bleibt bestehen, die Alternative ist hier nur fe
 
 ## Noch offen
 
-- **Tasten und Drehregler einlesen** (zweites Akzeptanzkriterium von #43): Pins festlegen und Test-Sketch,
-  sobald Taster und Drehregler am Breadboard angeschlossen sind.
 - **WebSerial im Browser:** Die serielle Schnittstelle wurde nur mit einem Python-Skript geprüft, nicht mit
   Edge oder Chrome. Das ist der eigentliche Zielweg und noch zu testen (ADR 0004).
 - **Antwortzeit und Timeout:** Noch nicht sauber gemessen. Der Wert für den Timeout im Protokoll v1 steht
